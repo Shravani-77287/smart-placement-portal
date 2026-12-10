@@ -10,7 +10,7 @@
 A full-stack **MERN** web application built to centralize campus placement workflows. It replaces fragmented spreadsheets and messaging groups with a unified platform where students can track job applications, manage resumes, and practice quizzes, while administrators oversee company drives and student data.
 
 🔗 **Live Demo:** ``  
-⚙️ **Backend API:** ``
+⚙️ **Backend API:` `
 
 ---
 ## 📌 Problem Statement
