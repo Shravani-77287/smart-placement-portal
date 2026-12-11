@@ -191,3 +191,4 @@ The frontend will run locally via Vite (typically at `http://localhost:5173`).
 **Vishwanadhula Shravani**  
 * GitHub: [@Shravani-77287](https://github.com/Shravani-77287/)
 * LinkedIn: [shravanivishwanadhula](https://www.linkedin.com/in/shravanivishwanadhula)
+* Portfolio : [Shravani Vishwanadhula's Portfolio](https://cyber-pastel-career-canvas.lovable.app/)
