@@ -157,12 +157,7 @@ npm start
 ```
 
 ### 3. Frontend Setup
-Open a new terminal window:
-```bash
-cd frontend
-npm install
-npm run dev
-```
+
 
 The frontend will run locally via Vite (typically at `http://localhost:5173`).
 
