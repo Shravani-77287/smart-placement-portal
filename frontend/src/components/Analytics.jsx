@@ -1,67 +1,119 @@
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Cell,
+} from 'recharts';
 
-function Analytics({ companies }) {
-  // If there are no companies, don't show the analytics
-  if (!companies || companies.length === 0) return null;
+const STAGE_CONFIG = [
+  { status: 'Applied', fill: '#60a5fa', bg: '#eff6ff', text: '#1d4ed8' },
+  { status: 'Interviewing', fill: '#fbbf24', bg: '#fffbeb', text: '#b45309' },
+  { status: 'Offered', fill: '#34d399', bg: '#ecfdf5', text: '#047857' },
+  { status: 'Rejected', fill: '#fb7185', bg: '#fff1f2', text: '#be123c' },
+];
 
-  // 1. Calculate our top-level numbers
-  const total = companies.length;
-  const interviewing = companies.filter(c => c.status === 'Interviewing').length;
-  const offered = companies.filter(c => c.status === 'Offered').length;
-
-  // 2. Group the data for the Pie Chart
-  const statusCounts = companies.reduce((acc, company) => {
-    acc[company.status] = (acc[company.status] || 0) + 1;
-    return acc;
-  }, {});
-
-  const chartData = Object.keys(statusCounts).map(key => ({
-    name: key,
-    value: statusCounts[key]
+function Analytics({ companies = [] }) {
+  const data = STAGE_CONFIG.map((stage) => ({
+    name: stage.status,
+    count: companies.filter((c) => c.status === stage.status).length,
+    fill: stage.fill,
+    bg: stage.bg,
+    text: stage.text,
   }));
 
-  // Colors for the chart slices
-  const COLORS = {
-    'Applied': '#0088FE',
-    'Interviewing': '#FFBB28',
-    'Offered': '#00C49F',
-    'Rejected': '#FF8042'
-  };
+  if (companies.length === 0) {
+    return (
+      <div
+        style={{
+          textAlign: 'center',
+          padding: '32px 16px',
+          color: '#64748b',
+          fontSize: '14px',
+        }}
+      >
+        Log your first application to see your stage breakdown chart here.
+      </div>
+    );
+  }
 
   return (
-    <div style={{ backgroundColor: '#222', padding: '20px', borderRadius: '8px', marginBottom: '30px' }}>
-      <h3 style={{ color: '#fff', marginTop: 0, borderBottom: '1px solid #444', paddingBottom: '10px' }}>
-        Application Analytics
-      </h3>
-      
-      {/* Number Cards */}
-      <div style={{ display: 'flex', gap: '15px', marginBottom: '20px' }}>
-        <div style={{ flex: 1, backgroundColor: '#333', padding: '15px', borderRadius: '5px', textAlign: 'center' }}>
-          <p style={{ color: '#aaa', margin: '0 0 5px 0', fontSize: '14px' }}>Total Applications</p>
-          <h2 style={{ color: '#fff', margin: 0 }}>{total}</h2>
-        </div>
-        <div style={{ flex: 1, backgroundColor: '#333', padding: '15px', borderRadius: '5px', textAlign: 'center' }}>
-          <p style={{ color: '#aaa', margin: '0 0 5px 0', fontSize: '14px' }}>Active Interviews</p>
-          <h2 style={{ color: '#FFBB28', margin: 0 }}>{interviewing}</h2>
-        </div>
-        <div style={{ flex: 1, backgroundColor: '#333', padding: '15px', borderRadius: '5px', textAlign: 'center' }}>
-          <p style={{ color: '#aaa', margin: '0 0 5px 0', fontSize: '14px' }}>Offers Received</p>
-          <h2 style={{ color: '#00C49F', margin: 0 }}>{offered}</h2>
-        </div>
+    <div>
+      {/* Stage Summary Strip */}
+      <div
+        style={{
+          display: 'flex',
+          gap: '10px',
+          flexWrap: 'wrap',
+          marginBottom: '18px',
+        }}
+      >
+        {data.map((item) => (
+          <div
+            key={item.name}
+            style={{
+              backgroundColor: item.bg,
+              color: item.text,
+              padding: '6px 12px',
+              borderRadius: '999px',
+              fontSize: '12px',
+              fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <span
+              style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                backgroundColor: item.fill,
+              }}
+            />
+            {item.name}: {item.count}
+          </div>
+        ))}
       </div>
 
-      {/* The Pie Chart */}
-      <div style={{ height: '300px', width: '100%' }}>
+      {/* Pastel Bar Chart */}
+      <div style={{ width: '100%', height: 260 }}>
         <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
-            <Pie data={chartData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={100} label>
-              {chartData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[entry.name] || '#8884d8'} />
+          <BarChart data={data} margin={{ top: 10, right: 16, left: -16, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+            <XAxis
+              dataKey="name"
+              tick={{ fill: '#64748b', fontSize: 13, fontWeight: 500 }}
+              axisLine={{ stroke: '#e2e8f0' }}
+              tickLine={false}
+            />
+            <YAxis
+              allowDecimals={false}
+              tick={{ fill: '#64748b', fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Tooltip
+              cursor={{ fill: '#f8fafc' }}
+              contentStyle={{
+                backgroundColor: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '10px',
+                boxShadow: '0 8px 20px rgba(15, 23, 42, 0.08)',
+                color: '#0f172a',
+                fontSize: '13px',
+              }}
+              formatter={(value) => [`${value} Applications`, 'Count']}
+            />
+            <Bar dataKey="count" radius={[8, 8, 0, 0]} maxBarSize={56}>
+              {data.map((entry) => (
+                <Cell key={entry.name} fill={entry.fill} />
               ))}
-            </Pie>
-            <Tooltip />
-            <Legend />
-          </PieChart>
+            </Bar>
+          </BarChart>
         </ResponsiveContainer>
       </div>
     </div>
