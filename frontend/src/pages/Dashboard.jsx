@@ -247,7 +247,7 @@ function Dashboard() {
         {user?.resume ? (
           <div style={{ marginBottom: '15px' }}>
             <p>✅ You have a resume on file.</p>
-            <a href={`http://localhost:5000${user.resume}`} target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '8px 15px', backgroundColor: '#007bff', color: 'white', textDecoration: 'none', borderRadius: '4px' }}>View My Resume</a>
+            <a href={`https://smart-placement-portal-gren.onrender.com${user.resume}`} target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '8px 15px', backgroundColor: '#007bff', color: 'white', textDecoration: 'none', borderRadius: '4px' }}>View My Resume</a>
           </div>
         ) : ( <p>❌ No resume uploaded yet.</p> )}
         <form onSubmit={handleResumeUpload} style={{ display: 'flex', alignItems: 'center', gap: '15px', marginTop: '15px' }}>
