@@ -14,6 +14,7 @@ A full-stack **MERN** web application built to centralize campus placement workf
 
 ---
 ## 📌 Problem Statement
+
 Campus placement processes are often disorganized—students track applications across personal spreadsheets, switch between multiple sites for aptitude practice, and rely on scattered chat groups for updates, while placement cells struggle to manage drives and student records centrally. **Smart Placement Portal** brings tracking, preparation, resume management, and administration into one secure, role-based web application.
 
 
